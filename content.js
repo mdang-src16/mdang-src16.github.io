@@ -143,7 +143,7 @@ const SITE = {
         text: ['A car rental app for enthusiasts. I designed every screen, then used AI to build it into a working app.'],
         story: {
           'The idea': 'Rental sites promise a type of car. This app shows the exact car, its specs and the full price before you book.',
-          'The process': 'I mapped the whole trip, compared five car cards and five home colors, then built one design system to hold it together.'
+          'The process': 'I mapped the whole trip, compared five car cards and six home colors, then built one design system to hold it together.'
         },
         case: 'booking'
       },
@@ -479,7 +479,7 @@ const SIZES = {
   'book-parts': [760, 4104],
   'book-logo': [920, 1816],
   'book-cards': [398, 2096],
-  'book-color': [438, 2257],
+  'book-color': [438, 2702],
   'book-home': [780, 3660],
   'book-search': [780, 4574],
   'card-before': [1551, 1338],
