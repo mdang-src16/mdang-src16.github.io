@@ -10,7 +10,7 @@ const PROJECTS = [
   {
     id: 'booking',
     name: 'Jspec Touring',
-    summary: 'A rental app for car enthusiasts. I designed it end to end, from the first flow to a working app.',
+    summary: 'A rental app for car enthusiasts, designed to explore what AI prototyping can do.',
     facts: { Role: 'Product designer', Client: 'Concept, demo data', Deliverables: 'User flow, app, design system' },
     /* A piece people can try. Shows a button in Work and on its case study. */
     demo: 'https://jspec.michaeldang.com',
@@ -40,7 +40,7 @@ const PROJECTS = [
         ]
       }
     ],
-    result: 'You see the exact car, its specs and the full price before you book. With AI, I took it from design to working app in less time.'
+    result: 'You see the exact car and full price before you book. I set the direction, and AI helped me reach a working app faster.'
   },
   {
     id: 'geha',
