@@ -3,7 +3,8 @@
 const SITE = {
   hero: {
     title: 'Details make<br>the design.',
-    sub: 'Built on creative thinking, technical versatility, <br>discipline, and an efficient process.'
+    sub: 'Built on creative thinking, technical versatility, <br>discipline, and an efficient process.',
+    role: 'Product designer across web, UI/UX and AI'
   },
   skills: {
     label: 'Skills',
@@ -22,6 +23,10 @@ const SITE = {
       {
         name: 'AI',
         text: 'AI prototyping, design exploration, design-to-code workflows, AI-assisted builds, prompt and context engineering, reusable skills, and tool integrations.'
+      },
+      {
+        name: 'Tools',
+        text: 'Figma, Claude Code, Adobe Creative Cloud, Webflow, WordPress, Shopify, HTML, CSS, Jira, Notion, and Slack.'
       }
     ]
   },

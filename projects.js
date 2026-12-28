@@ -38,7 +38,7 @@ const PROJECTS = [
         ]
       }
     ],
-    result: 'I used AI to turn the design into a working app, and learned how much more I can do in less time.'
+    result: 'You see the exact car, its specs and the full price before you book. With AI, I took it from design to working app in less time.'
   },
   {
     id: 'geha',

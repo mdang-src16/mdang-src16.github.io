@@ -169,7 +169,9 @@ svg {
   align-items: center;
   gap: 19px;
 }
-.label svg {
+.label svg,
+.role svg {
+  flex: none;
   width: 12px;
   height: 12px;
   stroke: none;
@@ -390,7 +392,27 @@ h1 .todo {
   letter-spacing: -0.02em;
 }
 
+.role {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 26px;
+  font-size: clamp(16px, 1.15vw, 18px);
+  letter-spacing: -0.01em;
+}
+
+/* One line on phones too, down to 360px wide. */
 @media (max-width: 560px) {
+  .role {
+    align-items: flex-start;
+    gap: 10px;
+    font-size: clamp(14px, 3.85vw, 16px);
+    letter-spacing: -0.015em;
+    line-height: 1.5;
+  }
+  .role svg {
+    margin-top: 0.36em;
+  }
   .hero .sub br {
     display: none;
   }
