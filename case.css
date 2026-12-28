@@ -39,18 +39,6 @@ html {
   text-decoration: none;
   font-weight: 500;
 }
-.one .acts {
-  display: flex;
-  gap: 12px;
-}
-/* The demo button sits in the top bar on wide screens, and under the summary on phones and tablets. */
-.demo {
-  border-image: var(--grad) 1;
-}
-.say .demo {
-  display: none;
-  margin-top: 22px;
-}
 .one .btn svg {
   width: 14px;
   height: 14px;
@@ -110,6 +98,29 @@ html {
 }
 .why .on p {
   color: var(--ink);
+}
+/* A piece with a demo button keeps its words a little closer together, so the page still fits one screen. */
+.demo {
+  border-image: var(--grad) 1;
+}
+.demo svg {
+  width: 14px;
+  height: 14px;
+}
+.res .demo {
+  margin-top: 14px;
+}
+@media (min-width: 861px) and (max-height: 860px) {
+  .try h1 {
+    margin-block: 8px 10px;
+  }
+  .try .lead {
+    margin-top: 16px;
+  }
+  .try .why {
+    margin-block: 20px;
+    gap: 9px;
+  }
 }
 .see {
   position: sticky;
@@ -231,12 +242,6 @@ html {
   animation-duration: 0.35s;
 }
 @media (max-width: 860px) {
-  .one .acts .demo {
-    display: none;
-  }
-  .say .demo {
-    display: inline-flex;
-  }
   .duo {
     grid-template-columns: minmax(0, 1fr);
   }

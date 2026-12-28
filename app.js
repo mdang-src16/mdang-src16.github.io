@@ -36,6 +36,11 @@
     tray = null;
 
   /* ---------- Sections ---------- */
+  /* The button on pieces people can try (demo in projects.js). */
+  const demo = p =>
+    p.demo
+      ? `<a class="btn alt demo" href="${p.demo}" target="_blank" rel="noopener" aria-label="Try the demo, opens in a new tab">Try the demo${ico(OUT)}</a>`
+      : '';
   const label = s => `<p class="label">${ico(PLUS)}${s}</p>`;
   const acts = `<button class="btn alt" data-contact>Contact me</button>`;
   const nav = `<header class="nav"><div class="wrap"><div class="line"><a class="me" href="#home" data-top>Michael Dang</a>
@@ -187,16 +192,13 @@
       next = byId(L[(at + 1) % L.length].case),
       prev = byId(L[(at + L.length - 1) % L.length].case);
     const shots = [p.name, ...p.choices.map(c => c.h)],
-      own = p.choices.filter(real),
-      demo = p.demo
-        ? `<a class="btn alt demo" href="${p.demo}" target="_blank" rel="noopener" aria-label="Try the live demo, opens in a new tab">Try the live demo${ico(OUT)}</a>`
-        : '';
+      own = p.choices.filter(real);
     return `<main class="one"><div class="wrap">
-  <header class="line"><a class="me" href="#home">Michael Dang</a><div class="acts">${demo}<a class="btn alt" href="#home">${ico(LEFT)}Back to work</a></div></header>
-  <div class="duo"><div class="say"><p class="caps">${piece.kind}</p><h1 tabindex="-1">${p.name}</h1><p class="soft sum">${p.summary}</p>${demo}
+  <header class="line"><a class="me" href="#home">Michael Dang</a><a class="btn alt" href="#home">${ico(LEFT)}Back to work</a></header>
+  <div class="duo"><div class="say${p.demo ? ' try' : ''}"><p class="caps">${piece.kind}</p><h1 tabindex="-1">${p.name}</h1><p class="soft sum">${p.summary}</p>
     <p class="lead">${t(p.challenge)}</p>
     <ul class="why">${p.choices.map((c, i) => `<li data-choice="${i + 1}"><h2>${c.h}</h2><p>${t(c.p)}</p></li>`).join('')}</ul>
-    <div class="res"><h2>The result</h2><p>${t(p.result)}</p></div></div>
+    <div class="res"><h2>The result</h2><p>${t(p.result)}</p>${demo(p)}</div></div>
     <div class="see"><div class="stage" style="--tall:${grow(piece)}"><div class="on" style="--z:${grow(piece)}">${real(piece) ? live(piece, p.name) : blank}</div>${own.map(c => `<div style="--z:${grow(c)}">${live(c, c.h, true)}</div>`).join('')}</div>
       <div class="under"><div class="pics" role="group" aria-label="Pictures">${shots.map((x, i) => `<button data-shot="${i}" aria-label="Picture ${i + 1} of ${shots.length}: ${x}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div>
         <dl>${Object.entries(p.facts)
@@ -413,7 +415,7 @@
             .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
             .join('')}</dl>`
         : ''
-    }</div>${s.case ? `<a class="btn alt more" href="#${s.case}">View case study</a>` : ''}`;
+    }</div>${s.case ? `<div class="more"><a class="btn alt" href="#${s.case}">View case study</a>${demo(byId(s.case))}</div>` : ''}`;
   };
   const runHero = () => {
     const off = calm.matches;

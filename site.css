@@ -772,8 +772,14 @@ h1 .todo {
   object-fit: cover;
 }
 .more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   align-self: end;
   margin-top: 24px;
+}
+.more .btn {
+  white-space: nowrap;
 }
 .bar2 .arrows {
   padding-left: 14px;
@@ -1493,7 +1499,7 @@ html:has(dialog[open]) {
 }
 /* Phones and tablets: anything to tap is at least 44px tall. */
 @media (max-width: 860px) {
-  .more {
+  .more .btn {
     min-height: 44px;
   }
   dialog .sq {
