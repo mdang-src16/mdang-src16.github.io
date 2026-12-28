@@ -112,7 +112,7 @@ const SITE = {
         now: true,
         role: 'Product designer across web, UI/UX and AI',
         dates: 'Apr 2024 to now',
-        did: 'Freelancing brings it all together, from graphic design and web to UI/UX, product design and now AI. Having that full range means I can step in wherever I’m needed. I’m still adding to it, and every project teaches me something I can use on the next.',
+        did: 'Contract work brings it all together, from graphic design and web to UI/UX, product design and now AI. Having that full range means I can step in wherever I’m needed. I’m still adding to it, and every project teaches me something I can use on the next.',
         from: 2024.25,
         row: 0,
         color: 'var(--grad)'

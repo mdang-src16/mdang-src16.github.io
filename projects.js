@@ -181,7 +181,7 @@ const PROJECTS = [
   {
     id: 'coachnow',
     name: 'CoachNow Analyze',
-    summary: 'I designed this freelance Instagram ad for CoachNow’s video and image analysis tool.',
+    summary: 'As a contractor, I designed this Instagram ad for CoachNow’s video and image analysis tool.',
     facts: { Role: 'Graphic designer', Client: 'CoachNow', Deliverables: 'Social ad' },
     challenge: 'People scroll past ads quickly, so this one had to show what the tool does right away.',
     choices: [
