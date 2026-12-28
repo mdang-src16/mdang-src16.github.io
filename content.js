@@ -80,7 +80,7 @@ const SITE = {
       {
         name: 'ESL Gaming',
         role: 'Web and UI/UX designer',
-        dates: 'Jun 2017 to Dec 2023',
+        dates: 'Jun 2017 to Dec 2023, part time',
         did: 'My time at ESL was split between user flows and prototypes for the Badlion desktop app, web pages for ESEA, and promo graphics for marketing campaigns. Over those six years, product design became the center of what I do.',
         from: 2017.42,
         to: 2024,
