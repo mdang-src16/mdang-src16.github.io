@@ -139,7 +139,7 @@ const SITE = {
         name: 'Jspec Touring',
         screens: ['book-home', 'book-search'],
         kind: 'Mobile app, concept',
-        head: 'Pick the exact car you want.',
+        head: 'Pick your exact car.',
         text: ['A car rental app for enthusiasts. I designed every screen, then used AI to build it into a working app.'],
         story: {
           'The idea': 'Rental sites promise a type of car. This app shows the exact car, its specs and the full price before you book.',
@@ -212,7 +212,7 @@ const SITE = {
           ['geha-home-m', 789, 62, 228, 500, 'Phone']
         ],
         kind: 'Full website design',
-        head: 'A whole division, redesigned.',
+        head: 'A full redesign for a whole division.',
         text: ['I designed the full website for a federal health association’s venture arm, down to the 404 page.'],
         story: {
           Desktop: 'Eight pages share one grid, one type scale and one set of parts, so every inner page feels like the same site.',
@@ -290,7 +290,7 @@ const SITE = {
           ['app-page', 527, 97, 490, 436, 'After']
         ],
         kind: 'Website redesign',
-        head: 'One clear message.',
+        head: 'One message first.',
         text: [
           'I enjoy taking a busy old site and making it easier to use. For AppRiver, that meant a whole new website, which I designed and built from the ground up.'
         ],
