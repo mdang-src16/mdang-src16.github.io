@@ -224,9 +224,9 @@ const PROJECTS = [
   {
     id: 'accountable-app',
     name: 'Accountable app',
-    summary: 'I redesigned the recovery app Accountable’s members use for testing, coaching and daily support.',
+    summary: 'I refreshed the recovery app Accountable’s members use for testing, coaching and daily support.',
     facts: { Role: 'Product designer', Client: 'Accountable', Deliverables: 'App redesign, design system' },
-    challenge: 'What people used most was scattered. My job was to simplify the app, not add new features.',
+    challenge: 'The app was a wall of text, and what people used most was scattered. My job was to refresh it, not add features.',
     choices: [
       {
         h: 'Every test in one place',
@@ -236,7 +236,7 @@ const PROJECTS = [
       },
       {
         h: 'Warmth starts with people',
-        p: 'Photos of people make the app inviting and remind members they have support. The client loved it.',
+        p: 'Photos and short, friendly lines replace blocks of text to make members feel welcome. The client loved it.',
         screens: ['acc-welcome-before', 'acc-welcome'],
         tags: ['Before', 'After']
       },
