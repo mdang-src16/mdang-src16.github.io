@@ -226,7 +226,7 @@ const PROJECTS = [
     name: 'Accountable app',
     summary: 'I refreshed the recovery app Accountable’s members use for testing, coaching and daily support.',
     facts: { Role: 'Product designer', Client: 'Accountable', Deliverables: 'App redesign, design system' },
-    challenge: 'The app was a wall of text, and what people used most was scattered. My job was to refresh it, not add features.',
+    challenge: 'The app was text-heavy, and its most-used features were scattered. My job was to simplify it, not add more.',
     choices: [
       {
         h: 'Every test in one place',
