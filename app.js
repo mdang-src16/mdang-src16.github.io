@@ -6,7 +6,8 @@
     S = SITE,
     T = S.timeline,
     MAIL = S.contact.email;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'),
+    touch = matchMedia('(hover: none)');
   const byId = id => PROJECTS.find(p => p.id === id);
   const t = s => s.replace(/\{\{(.+?)\}\}/g, '<span class="todo">$1</span>');
   const ico = (d, c = '') => `<svg class="${c}" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -366,7 +367,8 @@
   };
   /* The pictures in Work start loading when that section is about one screen away. */
   let at = 0,
-    near = false;
+    near = false,
+    wave = null;
   const fetchNear = () => near && $$('.stage>div').forEach((d, k) => [0, 1, L.length - 1].includes((k - at + L.length) % L.length) && load(d));
   const nearEye = new IntersectionObserver(
     es => {
@@ -490,7 +492,7 @@
         if (c > 0) k.m.style.setProperty('--p', (j ? Math.max(0, Math.min(1, (k.p - a) / (b - a))) : k.p) * 100 + '%');
       }
       const r = tl.getBoundingClientRect(),
-        onScreen = r.bottom > 0 && r.top < innerHeight;
+        onScreen = r.bottom > 0 && r.top < innerHeight && !root.classList.contains('menu');
       if (onScreen && ((j && !calm.matches) || left > 0.002)) loop = requestAnimationFrame(roll);
       else before = 0;
     };
@@ -504,22 +506,38 @@
       over = k;
       loop ||= requestAnimationFrame(roll);
     };
+    /* Fingers can't hover, so on touch screens the wave stays on the chosen job and rolls while the timeline is on screen. Tapping a job moves it there. */
+    let chosen = T.jobs.length - 1;
+    const choose = i => tell((chosen = i)),
+      rest = () => {
+        const j = T.jobs[chosen];
+        touch.matches ? lift((pos(j.from) + pos(j.to)) / 200, chosen) : lift(-1);
+      };
     tl.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
       const r = tl.getBoundingClientRect(),
         b = e.target.closest('[data-job]');
       lift((e.clientX - r.left) / r.width, b ? +b.dataset.job : null);
     });
     tl.addEventListener('pointerover', e => {
-      const b = e.target.closest('[data-job]');
-      if (b) tell(+b.dataset.job);
+      const b = e.pointerType !== 'touch' && e.target.closest('[data-job]');
+      if (b) choose(+b.dataset.job);
     });
-    tl.addEventListener('pointerleave', () => lift(-1));
+    tl.addEventListener('click', e => {
+      const b = e.target.closest('[data-job]');
+      if (!b) return;
+      choose(+b.dataset.job);
+      if (touch.matches) rest();
+    });
+    tl.addEventListener('pointerleave', e => e.pointerType !== 'touch' && rest());
     tl.addEventListener('focusin', e => {
       lift((e.target.offsetLeft + e.target.offsetWidth / 2) / tl.offsetWidth, +e.target.dataset.job);
-      tell(+e.target.dataset.job);
+      choose(+e.target.dataset.job);
     });
-    tl.addEventListener('focusout', () => lift(-1));
-    tell(T.jobs.length - 1);
+    tl.addEventListener('focusout', rest);
+    choose(chosen);
+    wave = () => touch.matches && rest();
+    new IntersectionObserver(es => touch.matches && es.at(-1).isIntersecting && rest()).observe(tl);
     /* On phones the timeline is wider than the screen, so it opens on the newest job, the one the text is about. */
     {
       const x = $('.scrollx');
@@ -584,6 +602,7 @@
     } else {
       tray?.pause();
       if (hero) runHero();
+      wave?.();
     }
     d.inert = !on;
     b.setAttribute('aria-expanded', on);
