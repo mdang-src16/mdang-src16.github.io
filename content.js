@@ -212,7 +212,7 @@ const SITE = {
           ['geha-home-m', 789, 62, 228, 500, 'Phone']
         ],
         kind: 'Full website design',
-        head: 'A whole division, redesigned.',
+        head: 'A whole division, redesigned.',
         text: ['I designed the full website for a federal health association’s venture arm, down to the 404 page.'],
         story: {
           Desktop: 'Eight pages share one grid, one type scale and one set of parts, so every inner page feels like the same site.',
@@ -290,7 +290,7 @@ const SITE = {
           ['app-page', 527, 97, 490, 436, 'After']
         ],
         kind: 'Website redesign',
-        head: 'One clear message.',
+        head: 'One clear message.',
         text: [
           'I enjoy taking a busy old site and making it easier to use. For AppRiver, that meant a whole new website, which I designed and built from the ground up.'
         ],
