@@ -54,7 +54,7 @@
   <h1 tabindex="-1">${S.hero.title
     .split('<br>')
     .map(l => `<span class="ln"><i>${t(l)}</i></span>`)
-    .join('')}</h1><p class="sub">${t(S.hero.sub)}</p><p class="role">${ico(PLUS)}${S.hero.role}</p></div></div></section>`;
+    .join('')}</h1><p class="sub">${t(S.hero.sub)}</p><p class="role">${S.hero.role}</p></div></div></section>`;
 
   const skills = `<section id="skills" class="sec"><div class="wrap halves">
   <div>${label(S.skills.label)}<h2>${S.skills.title}</h2><p class="soft short">${S.skills.text}</p></div>
