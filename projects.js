@@ -13,7 +13,7 @@ const PROJECTS = [
     summary: 'A rental app for car enthusiasts. I designed it end to end, from the first flow to a working app.',
     facts: { Role: 'Product designer', Client: 'Concept, demo data', Deliverables: 'User flow, app, design system' },
     /* A piece people can try. Shows a button in Work and on its case study. */
-    demo: 'https://booking-app-src16.vercel.app',
+    demo: 'https://jspec.michaeldang.com',
     challenge: 'Rental sites promise a car “or similar.” Enthusiasts want one exact car, down to the gearbox.',
     choices: [
       {
