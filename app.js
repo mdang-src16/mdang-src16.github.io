@@ -14,6 +14,7 @@
   const PLUS = 'M8 1.5v13M1.5 8h13',
     LEFT = 'M14 8H2M7 3L2 8l5 5',
     RIGHT = 'M2 8h12M9 3l5 5-5 5',
+    OUT = 'M4 12l8-8M5.5 4H12v6.5',
     UP = 'M8 14V2M3 7l5-5 5 5';
   const NAV = [
     ['skills', S.skills.label],
@@ -186,10 +187,13 @@
       next = byId(L[(at + 1) % L.length].case),
       prev = byId(L[(at + L.length - 1) % L.length].case);
     const shots = [p.name, ...p.choices.map(c => c.h)],
-      own = p.choices.filter(real);
+      own = p.choices.filter(real),
+      demo = p.demo
+        ? `<a class="btn alt demo" href="${p.demo}" target="_blank" rel="noopener" aria-label="Try the live demo, opens in a new tab">Try the live demo${ico(OUT)}</a>`
+        : '';
     return `<main class="one"><div class="wrap">
-  <header class="line"><a class="me" href="#home">Michael Dang</a><a class="btn alt" href="#home">${ico(LEFT)}Back to work</a></header>
-  <div class="duo"><div class="say"><p class="caps">${piece.kind}</p><h1 tabindex="-1">${p.name}</h1><p class="soft sum">${p.summary}</p>
+  <header class="line"><a class="me" href="#home">Michael Dang</a><div class="acts">${demo}<a class="btn alt" href="#home">${ico(LEFT)}Back to work</a></div></header>
+  <div class="duo"><div class="say"><p class="caps">${piece.kind}</p><h1 tabindex="-1">${p.name}</h1><p class="soft sum">${p.summary}</p>${demo}
     <p class="lead">${t(p.challenge)}</p>
     <ul class="why">${p.choices.map((c, i) => `<li data-choice="${i + 1}"><h2>${c.h}</h2><p>${t(c.p)}</p></li>`).join('')}</ul>
     <div class="res"><h2>The result</h2><p>${t(p.result)}</p></div></div>
