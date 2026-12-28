@@ -368,7 +368,8 @@
   /* The pictures in Work start loading when that section is about one screen away. */
   let at = 0,
     near = false,
-    wave = null;
+    wave = null,
+    slidOnce = false;
   const fetchNear = () => near && $$('.stage>div').forEach((d, k) => [0, 1, L.length - 1].includes((k - at + L.length) % L.length) && load(d));
   const nearEye = new IntersectionObserver(
     es => {
@@ -538,10 +539,44 @@
     choose(chosen);
     wave = () => touch.matches && rest();
     new IntersectionObserver(es => touch.matches && es.at(-1).isIntersecting && rest()).observe(tl);
-    /* On phones the timeline is wider than the screen, so it opens on the newest job, the one the text is about. */
+    /* On phones the timeline is wider than the screen, so it opens on the newest job, the one the text is about.
+     A side fades out while there is more to see that way, and the first time it comes into view it slides over a little and settles back. */
     {
-      const x = $('.scrollx');
+      const x = $('.scrollx'),
+        fade = () => {
+          const rest = x.scrollWidth - x.clientWidth - x.scrollLeft;
+          x.style.setProperty('--fl', Math.min(FADE, Math.max(0, x.scrollLeft)) + 'px');
+          x.style.setProperty('--fr', Math.min(FADE, Math.max(0, rest - 1)) + 'px');
+        };
+      const FADE = 72,
+        SLIDE = 84,
+        TIME = 1700;
       x.scrollLeft = x.scrollWidth;
+      fade();
+      x.addEventListener('scroll', fade, { passive: true });
+      new ResizeObserver(fade).observe(x);
+      let held = slidOnce;
+      ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(n => x.addEventListener(n, () => (held = slidOnce = true), { passive: true }));
+      const eye = new IntersectionObserver(
+        es => {
+          if (!es.at(-1).isIntersecting || x.scrollWidth - x.clientWidth < SLIDE) return;
+          eye.disconnect();
+          if (held || calm.matches) return;
+          slidOnce = true;
+          const from = x.scrollLeft;
+          let start = 0;
+          const step = now => {
+            start ||= now + 350;
+            const p = Math.min(1, (now - start) / TIME);
+            if (held || !x.isConnected) return;
+            if (p > 0) x.scrollLeft = from - SLIDE * Math.sin(Math.PI * p) ** 2;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        },
+        { threshold: 0.9 }
+      );
+      eye.observe(x);
     }
   };
   let spyTick = 0;
