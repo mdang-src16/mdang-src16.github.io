@@ -409,7 +409,7 @@
         b = $$('.names button')[at];
       w.scrollTo({ left: b.offsetLeft - w.offsetLeft - (w.clientWidth - b.offsetWidth) / 2, behavior: by ? glide() : 'auto' });
     }
-    $('.sidebox').innerHTML = `<div><p class="caps">${s.kind}</p><h3>${s.head}</h3>${s.text.map(x => `<p class="soft">${x}</p>`).join('')}${
+    $('.sidebox').innerHTML = `<div><p class="caps">${s.kind}</p><h3>${s.head.replace(/ (\S+)$/, '\u00a0$1')}</h3>${s.text.map(x => `<p class="soft">${x}</p>`).join('')}${
       s.story
         ? `<dl class="story">${Object.entries(s.story)
             .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)

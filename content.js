@@ -166,7 +166,7 @@ const SITE = {
         name: 'Hoag',
         screens: ['hoag-home', 'hoag-bio'],
         kind: 'Mobile app',
-        head: 'An app for getting healthy.',
+        head: 'An app to help you get healthy.',
         text: ['I designed a new app for a Hoag health center that was introducing a guided workout, the Biocircuit.'],
         story: {
           'The idea': 'Give people a reason to open it every day, with short reads, videos and a friendly local greeting.',
